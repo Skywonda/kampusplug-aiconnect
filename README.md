@@ -2,6 +2,8 @@
 
 A shopping assistant for [KampusPlug](https://www.kampusplug.com), the student marketplace on Nigerian campuses that I co-founded. A visitor asks something like "any rechargeable fan at OAUSTECH?". The chat searches the live catalogue, reads prices, add-ons, delivery fees and pickup points, and links each product it names.
 
+Try it at https://kampusplug-aiconnect.beepx.app. It runs on free compute, so the first visit after a quiet spell takes a few seconds to wake it.
+
 The chat runs on the visitor's own AI account through [TensorPass AI Connect](https://github.com/tensorpass/aiconnect), so the site pays nothing per answer. The model reaches KampusPlug only through four read-only tools on an MCP server, which reads KampusPlug's public API.
 
 ## Tools
@@ -53,7 +55,7 @@ Open http://localhost:7300 in Chrome, then connect your AI from the chat with AI
 | `PUBLIC_URL` | `http://localhost:7300` | The address the Server Card gives for `/api/mcp` |
 | `KAMPUSPLUG_API_URL` | `https://api.kampusplug.com` | The API the tools read |
 | `ALLOWED_ORIGIN` | empty | Other sites whose pages may call the tools, comma separated, or `*` |
-| `TRUSTED_IP_HEADER` | empty | The header your proxy sets with the visitor's address, such as `cf-connecting-ip` |
+| `TRUSTED_IP_HEADER` | empty | The header your proxy sets with the visitor's address, such as `x-forwarded-for`. Its last entry counts, since the proxy adds that one itself |
 
 ## Checks
 
@@ -73,7 +75,7 @@ node <aiconnect>/integrations/claude-code/skills/aiconnect-hardening/scripts/pen
 
 Results on 25 December 2026, AI Connect 0.1.27:
 
-- `npm test`: 7 of 7 pass on Node.js 22.21 and 26.15.
+- `npm test`: 8 of 8 pass on Node.js 22.21 and 26.15.
 - MCP check: no design findings, 7 of 7 calls as expected. The same check against the live API gave 4 of 4.
 - Pen test, guards: 106 of 106 checks pass.
 - Pen test, MCP server: 69 of 69 checks pass, and a burst meets a 429 after 43 requests.

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { answerBeforeMcp, createRateLimit } from '../access.mjs';
+import { answerBeforeMcp, createRateLimit, visitorAddress } from '../access.mjs';
 
 function fakeResponse() {
   return {
@@ -39,6 +39,14 @@ test('a visitor network gets its limit per window, an IPv6 visitor counted with 
   assert.equal(take('10.0.0.1', 5).ok, true);
   assert.equal(take('10.0.0.1', 6).ok, false);
   assert.equal(take('2001:db8::1', 1000).ok, true);
+});
+
+test('a visitor is known by the last entry of the trusted header, the one the proxy adds', () => {
+  const socket = { remoteAddress: '10.0.0.9' };
+  assert.equal(visitorAddress({ headers: { 'x-forwarded-for': '6.6.6.6, 203.0.113.7' }, socket }, 'x-forwarded-for'), '203.0.113.7');
+  assert.equal(visitorAddress({ headers: { 'cf-connecting-ip': '203.0.113.7' }, socket }, 'cf-connecting-ip'), '203.0.113.7');
+  assert.equal(visitorAddress({ headers: { 'x-forwarded-for': '6.6.6.6' }, socket }, undefined), '10.0.0.9');
+  assert.equal(visitorAddress({ headers: {}, socket }, 'x-forwarded-for'), '10.0.0.9');
 });
 
 test('the MCP route takes POST from its own page and the allowed sites only', () => {

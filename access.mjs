@@ -98,7 +98,8 @@ export function createRateLimit({ limit = 60, windowMs = 60_000, maxNetworks = 1
 
 export function visitorAddress(request, trustedHeader) {
   const forwarded = trustedHeader ? request.headers[trustedHeader] : undefined;
-  return (typeof forwarded === 'string' && forwarded.trim()) || request.socket.remoteAddress || 'unknown';
+  const addedByProxy = typeof forwarded === 'string' ? forwarded.split(',').at(-1).trim() : '';
+  return addedByProxy || request.socket.remoteAddress || 'unknown';
 }
 
 export function answerTooManyRequests(response, retryAfterSeconds) {
