@@ -1,0 +1,9 @@
+[
+  { "tool": "list_filters", "args": {}, "expect": "results" },
+  { "tool": "search_products", "args": { "query": "crochet", "campus": "OAUSTECH" }, "expect": "results" },
+  { "tool": "search_products", "args": { "query": "kettle" }, "expect": "empty" },
+  { "tool": "get_product", "args": { "slug": "crochet-halter-top" }, "expect": "results" },
+  { "tool": "get_product", "args": { "slug": "no-such-product" }, "expect": "error" },
+  { "tool": "get_shop", "args": { "slug": "ada-crochet" }, "expect": "results" },
+  { "tool": "get_shop", "args": { "slug": "pending-shop" }, "expect": "error" }
+]

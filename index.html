@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>KampusPlug assistant</title>
+    <link rel="mcp" href="/mcp/server-card" />
+    <script
+      src="https://cdn.jsdelivr.net/npm/@tensorpass/aiconnect-elements@0.1.27/dist/aiconnect-elements.js"
+      integrity="sha384-ASbA9YxxvJ/59Sh8AtArA5IbQ+ZKFZKl+XnOnE8E76FpFCP40eFOnb9k3JoZtJhx"
+      crossorigin="anonymous"
+      defer
+    ></script>
+    <style>
+      body {
+        margin: 0;
+        background: var(--aic-ground);
+        color: var(--aic-ink);
+        font-family: system-ui, sans-serif;
+      }
+
+      main {
+        display: grid;
+        gap: 16px;
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 32px 16px 80px;
+      }
+
+      .brand {
+        color: #6366f1;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(28px, 4vw, 40px);
+        letter-spacing: -0.02em;
+      }
+
+      p {
+        margin: 0;
+        color: var(--aic-muted);
+        font-size: 17px;
+        line-height: 1.5;
+      }
+
+      aiconnect-chat {
+        --aic-inline-height: 640px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <span class="brand">KampusPlug</span>
+      <h1>Find it on your campus</h1>
+      <p>
+        Ask for anything students sell on KampusPlug. The assistant searches the live catalogue, reads prices,
+        add-ons, delivery fees and pickup points, and answers on your own AI account.
+      </p>
+      <aiconnect-chat
+        variant="inline"
+        mcp="/api/mcp"
+        heading="KampusPlug assistant"
+        credit
+        system="{{system}}"
+        guards="{{guards}}"
+        suggestions="{{suggestions}}"
+        tool-labels="{{toolLabels}}"
+      ></aiconnect-chat>
+    </main>
+  </body>
+</html>

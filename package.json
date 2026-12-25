@@ -1,0 +1,20 @@
+{
+  "name": "kampusplug-aiconnect",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "A KampusPlug shopping assistant that runs on the visitor's own AI through TensorPass AI Connect, with a read-only MCP server over KampusPlug's public catalogue.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "fixtures": "node test/fixtureApi.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "@tensorpass/aiconnect": "0.1.27"
+  }
+}
