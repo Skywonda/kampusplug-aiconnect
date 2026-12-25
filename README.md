@@ -34,7 +34,7 @@ Every tool is annotated `readOnlyHint: true`, so the chat runs it without an app
 - **Only what KampusPlug lists.** A hidden product, a taken-down product or a shop not yet approved reads as not found.
 - **Bounded inputs.** Every string has a maximum length, slugs must match `^[a-z0-9-]+$`, `limit` stops at 25, and no tool takes an address. An error never repeats the model's input back to it.
 - **Checked results.** Each result passes `checkToolResult` with the policy's deny patterns before it returns.
-- **Limits on the server.** 60 requests a minute per visitor address, with an IPv6 visitor counted by its /64 network, and a 16 KB body cap. A browser on another origin gets 403 unless `ALLOWED_ORIGIN` names it.
+- **Limits on the server.** 60 requests a minute per visitor address, with an IPv6 visitor counted by its /64 network, and a 16 KB body cap. On Beep the last `X-Forwarded-For` entry is Beep's own proxy, so there the limit is shared by every visitor, and a forged entry changes nothing. A browser on another origin gets 403 unless `ALLOWED_ORIGIN` names it.
 - **Light on KampusPlug.** Identical API reads are shared for 60 seconds, so a burst of questions doesn't become a burst of queries.
 - **Pinned script.** The AI Connect element loads from jsDelivr at an exact version with a Subresource Integrity hash, checked against the npm tarball.
 
